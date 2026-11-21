@@ -127,6 +127,7 @@ export const useAuthStore = create<AuthStoreState>()(
           useQuotaStore.getState().clearQuotaCache();
           useAccountGroupsStore.getState().reset();
           usePanelPreferencesStore.getState().reset();
+          useQuotaStore.getState().clearCodexCreditOverageOperations();
 
           // 配置 API 客户端
           apiClient.setConfig({
@@ -178,6 +179,7 @@ export const useAuthStore = create<AuthStoreState>()(
         useQuotaStore.getState().clearQuotaCache();
         useAccountGroupsStore.getState().reset();
         usePanelPreferencesStore.getState().reset();
+        useQuotaStore.getState().clearCodexCreditOverageOperations();
         set({
           isAuthenticated: false,
           apiBase: '',

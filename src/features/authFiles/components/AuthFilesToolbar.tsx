@@ -4,6 +4,8 @@ import { DisplayOptionsPopover } from '@/components/common/DisplayOptionsPopover
 import { SortControl, type SortFieldOption } from '@/components/common/SortControl';
 import { Input } from '@/components/ui/Input';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { CardLayoutSwitch } from '@/components/ui/CardLayoutSwitch';
+import type { CardLayout } from '@/components/ui/cardLayout';
 import { IconSearch, IconTrash2 } from '@/components/ui/icons';
 import { MAX_CARD_PAGE_SIZE, MIN_CARD_PAGE_SIZE } from '@/features/authFiles/constants';
 import type {
@@ -25,6 +27,8 @@ export type AuthFilesToolbarProps = {
   pageSizeInput: string;
   onPageSizeInputChange: (event: ChangeEvent<HTMLInputElement>) => void;
   onPageSizeCommit: (rawValue: string) => void;
+  layout: CardLayout;
+  onLayoutChange: (layout: CardLayout) => void;
   deleteLabel: string;
   deleteTitle?: string;
   deleteDisabled: boolean;
@@ -49,6 +53,8 @@ export function AuthFilesToolbar(props: AuthFilesToolbarProps) {
     pageSizeInput,
     onPageSizeInputChange,
     onPageSizeCommit,
+    layout,
+    onLayoutChange,
     deleteLabel,
     deleteTitle,
     deleteDisabled,
@@ -123,6 +129,11 @@ export function AuthFilesToolbar(props: AuthFilesToolbarProps) {
                 }}
               />
             ),
+          },
+          {
+            key: 'layout',
+            label: t('card_layout.label'),
+            control: <CardLayoutSwitch value={layout} onChange={onLayoutChange} />,
           },
         ]}
       />

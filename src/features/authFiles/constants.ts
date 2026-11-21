@@ -292,3 +292,6 @@ export const isModelExcluded = (
     return pattern.toLowerCase() === modelId.toLowerCase();
   });
 };
+
+/** Card layout (Even rows / Stacked / Compact), persisted per browser. */
+export const AUTH_FILES_CARD_LAYOUT_KEY = 'authFilesPage.cardLayout';
