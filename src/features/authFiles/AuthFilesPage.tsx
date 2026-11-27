@@ -464,6 +464,7 @@ export function AuthFilesPage() {
   const antigravityQuota = useQuotaStore((state) => state.antigravityQuota);
   const claudeQuota = useQuotaStore((state) => state.claudeQuota);
   const codexQuota = useQuotaStore((state) => state.codexQuota);
+  const copilotQuota = useQuotaStore((state) => state.copilotQuota);
   const devinQuota = useQuotaStore((state) => state.devinQuota);
   const kimiQuota = useQuotaStore((state) => state.kimiQuota);
   const metaQuota = useQuotaStore((state) => state.metaQuota);
@@ -476,6 +477,7 @@ export function AuthFilesPage() {
         antigravity: antigravityQuota,
         claude: claudeQuota,
         codex: codexQuota,
+        copilot: copilotQuota,
         devin: devinQuota,
         kimi: kimiQuota,
         meta: metaQuota,
@@ -486,6 +488,7 @@ export function AuthFilesPage() {
       antigravityQuota,
       claudeQuota,
       codexQuota,
+      copilotQuota,
       devinQuota,
       kimiQuota,
       metaQuota,

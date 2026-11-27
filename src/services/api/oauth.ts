@@ -17,7 +17,8 @@ export type BuiltInOAuthProvider =
   | 'kimi-ai'
   | 'xai'
   | 'devin'
-  | 'meta';
+  | 'meta'
+  | 'copilot';
 
 export interface OAuthStartResponse {
   url: string;

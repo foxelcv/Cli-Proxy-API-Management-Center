@@ -12,6 +12,7 @@ export const QUOTA_CACHE_FIELDS = [
   'antigravityQuota',
   'claudeQuota',
   'codexQuota',
+  'copilotQuota',
   'devinQuota',
   'kimiQuota',
   'metaQuota',

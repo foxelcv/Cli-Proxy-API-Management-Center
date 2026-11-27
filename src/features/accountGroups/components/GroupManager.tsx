@@ -161,7 +161,7 @@ export function GroupEditor({ drafts, onChange, disabled = false }: GroupEditorP
       </ul>
       {tooMany && (
         <p className={styles.error} role="alert">
-          {t('account_groups.error_too_many', { max: MAX_ACCOUNT_GROUPS })}
+          {t('account_groups.error_max_groups', { max: MAX_ACCOUNT_GROUPS })}
         </p>
       )}
       <Button
