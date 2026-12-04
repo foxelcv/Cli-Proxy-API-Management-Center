@@ -8,6 +8,7 @@ import { isPluginQuotaFile, resolveAuthProvider } from '@/utils/quota';
 import {
   QUOTA_PROVIDER_TYPES,
   getAuthFileStatusMessage,
+  isRuntimeOnlyAuthFile,
   normalizeProviderKey,
   type AuthFileQuotaFilter,
   type QuotaProviderType,
@@ -174,3 +175,29 @@ export const collectMissingQuotaEntries = (
     return type && resolveQuotaRank(file, plan).status === 'missing' ? [{ file, type }] : [];
   });
 };
+
+/**
+ * Upstream helper (provider + search filter, sort, selectable names). The page
+ * composes the same steps itself so it can add group filtering and quota ranks.
+ */
+export function getAuthFileListResults(
+  statusMatches: AuthFileItem[],
+  provider: string,
+  search: string,
+  sort: AuthFilesSort | 'default'
+) {
+  const wildcard = buildWildcardSearch(search);
+  const matches = statusMatches.filter((file) => {
+    const type = normalizeProviderKey(String(file.type ?? file.provider ?? ''));
+    return (
+      (provider === 'all' || type === provider) && matchesAuthFileSearch(file, search, wildcard)
+    );
+  });
+  const sortSpec: AuthFilesSort =
+    sort === 'default' ? { field: 'default', direction: 'asc' } : sort;
+  const sorted = sortAuthFiles(matches, sortSpec);
+  const selectableNames = sorted
+    .filter((file) => !isRuntimeOnlyAuthFile(file))
+    .map((file) => file.name);
+  return { sorted, selectableNames };
+}
